@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="26" fill="#e8e4d8"/>
+  <rect x="18" y="18" width="92" height="92" rx="6" fill="none" stroke="#b23a2f" stroke-width="6"/>
+  <text x="64" y="88" font-family="SimSun, Songti SC, serif" font-size="62" fill="#b23a2f" text-anchor="middle">存</text>
+</svg>

@@ -1,0 +1,195 @@
+/* 视觉方向：档案卡片 / 印章。纸张底色 + 墨色正文 + 朱红印记，直角与细线分栏 */
+:root {
+  --paper: #e8e4d8;
+  --paper-card: #f2efe6;
+  --ink: #1b1a17;
+  --ink-soft: #6b675c;
+  --rule: #c4bfae;
+  --seal: #b23a2f;
+  --serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 380px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 16px 18px 12px;
+  position: relative;
+}
+
+/* 纸面颗粒感，避免纯粹的平涂底色 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55), transparent 55%),
+                    radial-gradient(circle at 80% 90%, rgba(160,150,125,.18), transparent 60%);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.seal {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--seal);
+  color: var(--seal);
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+  transform: rotate(-3deg);
+  letter-spacing: 0;
+}
+
+.head-text h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  letter-spacing: .02em;
+}
+
+/* 细线分栏，模仿索引卡的横线 */
+.rule {
+  margin: 14px 0 6px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  height: 3px;
+  display: flex;
+  align-items: center;
+}
+
+.rule span {
+  background: var(--paper);
+  padding: 0 6px 0 0;
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  color: var(--ink-soft);
+  transform: translateY(-1px);
+}
+
+.list {
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0 -4px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 2px 8px;
+  padding: 9px 4px 8px;
+  border-bottom: 1px dotted var(--rule);
+  text-decoration: none;
+  color: inherit;
+}
+
+.item:last-child { border-bottom: none; }
+
+.item:hover { background: var(--paper-card); }
+
+.no {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--ink-soft);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-size: 13px;
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  grid-column: 2;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.meta .file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  margin: 18px 2px 20px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 11px;
+  margin-top: 4px;
+}
+
+button {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--paper-card);
+  background: var(--ink);
+  border: none;
+  padding: 7px 13px;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: background .12s ease;
+}
+
+button:hover { background: var(--seal); }
+
+.hint {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  background: rgba(0,0,0,.05);
+  padding: 1px 3px;
+}
+
+.list::-webkit-scrollbar { width: 6px; }
+.list::-webkit-scrollbar-thumb { background: var(--rule); }

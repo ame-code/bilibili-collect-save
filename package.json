@@ -1,0 +1,35 @@
+{
+  "name": "bilibili-collect-save",
+  "version": "0.1.0",
+  "description": "在 B 站收藏视频的那一刻，自动把标题、简介、封面保存到本地（Chrome/Edge MV3 扩展）",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/smoke.mjs && node test/xhr-toast.mjs",
+    "test:smoke": "node test/smoke.mjs",
+    "test:xhr": "node test/xhr-toast.mjs",
+    "preview:popup": "node test/popup-preview.mjs",
+    "make:icons": "python tools/make_icons.py",
+    "package": "node tools/package.mjs"
+  },
+  "keywords": [
+    "bilibili",
+    "chrome-extension",
+    "manifest-v3",
+    "favorites",
+    "bookmark"
+  ],
+  "author": "ame-code",
+  "license": "MIT",
+  "homepage": "https://github.com/ame-code/bilibili-collect-save",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ame-code/bilibili-collect-save.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ame-code/bilibili-collect-save/issues"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

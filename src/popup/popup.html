@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>B站收藏存本地</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="seal" aria-hidden="true">存</div>
+    <div class="head-text">
+      <h1>收藏存本地</h1>
+      <p class="sub" id="count">尚未保存任何视频</p>
+    </div>
+  </header>
+
+  <div class="rule"><span>最近归档</span></div>
+
+  <main id="list" class="list"></main>
+
+  <p id="empty" class="empty">在 B 站收藏一个视频，标题、简介和封面会自动落到本地。</p>
+
+  <footer class="foot">
+    <button id="openFolder" type="button">打开下载目录</button>
+    <span class="hint">文件在 <code>bili-fav/</code> 下</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
