@@ -14,6 +14,19 @@
     </div>
   </header>
 
+  <div class="quickbar">
+    <div class="qrow">
+      <span class="qk">保存</span>
+      <span id="saveModeText" class="qv">读取中…</span>
+      <button id="openSettings" class="tiny" type="button">设置</button>
+    </div>
+    <div class="qrow">
+      <span class="qk">同步</span>
+      <span id="syncLine" class="qv">读取中…</span>
+      <button id="syncNowBtn" class="tiny" type="button">立即同步</button>
+    </div>
+  </div>
+
   <div class="rule"><span>最近归档</span></div>
 
   <main id="list" class="list"></main>
@@ -25,6 +38,7 @@
     <span class="hint">文件在 <code>bili-fav/</code> 下</span>
   </footer>
 
+  <script src="../fsstore.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

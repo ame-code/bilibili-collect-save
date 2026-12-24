@@ -193,3 +193,16 @@ code {
 
 .list::-webkit-scrollbar { width: 6px; }
 .list::-webkit-scrollbar-thumb { background: var(--rule); }
+/* 顶部速览条：保存方式 / 同步状态 */
+.quickbar {
+  border: 1px solid var(--rule);
+  background: var(--paper-card);
+  padding: 4px 8px;
+  margin-top: 12px;
+  font-size: 11.5px;
+}
+.qrow { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.qk { color: var(--ink-soft); letter-spacing: .1em; font-size: 10.5px; }
+.qv { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.tiny { font-size: 10.5px; padding: 2px 7px; background: transparent; color: var(--seal); border: 1px solid var(--seal); letter-spacing: 0; }
+button.tiny:hover { background: var(--seal); color: var(--paper-card); }

@@ -69,6 +69,8 @@
       if (resp && resp.ok) {
         if (resp.skipped) {
           showToast('已经存过了', record.title);
+        } else if (resp.warning === 'dir-permission') {
+          showToast('已存到下载目录', '保存目录授权失效，点插件图标重新授权');
         } else {
           showToast('已保存到本地', record.title);
         }

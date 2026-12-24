@@ -1,4 +1,4 @@
-// 弹窗：展示最近归档记录，并提供打开下载目录的入口
+// 弹窗：最近归档列表 + 保存方式/同步状态速览 + 设置入口
 function fmtTime(iso) {
   if (!iso) return '';
   const d = new Date(iso);
@@ -56,8 +56,58 @@ async function load() {
   render(resp && resp.ok && Array.isArray(resp.list) ? resp.list : []);
 }
 
+async function refreshQuick() {
+  // 保存方式
+  let handle = null;
+  try { handle = await BiliFavStore.getSaveDir(); } catch (e) { handle = null; }
+  const saveText = document.getElementById('saveModeText');
+  if (handle) {
+    const perm = await BiliFavStore.dirPermission(handle);
+    saveText.textContent = perm === 'granted' ? `直写「${handle.name}」/bili-fav` : `「${handle.name}」待重新授权`;
+  } else {
+    saveText.textContent = '未设置（走下载目录）';
+  }
+
+  // 同步状态
+  try {
+    const resp = await chrome.runtime.sendMessage({ type: 'get-sync-config' });
+    const line = document.getElementById('syncLine');
+    if (resp && resp.ok) {
+      const c = resp.config;
+      line.textContent = c.enabled ? `已开启 · 每 ${c.intervalMinutes} 分钟` : '未开启';
+    } else {
+      line.textContent = '未开启';
+    }
+  } catch (e) {
+    document.getElementById('syncLine').textContent = '未开启';
+  }
+}
+
 document.getElementById('openFolder').addEventListener('click', () => {
   chrome.runtime.sendMessage({ type: 'open-folder' });
 });
 
+document.getElementById('openSettings').addEventListener('click', () => {
+  chrome.runtime.openOptionsPage();
+});
+
+document.getElementById('syncNowBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('syncNowBtn');
+  const line = document.getElementById('syncLine');
+  btn.disabled = true;
+  line.textContent = '同步中…';
+  try {
+    const res = await chrome.runtime.sendMessage({ type: 'sync-now' });
+    if (res && res.ok) line.textContent = `新增 ${res.added} 条（扫描 ${res.scanned}）`;
+    else line.textContent = '同步失败：' + ((res && res.error) || '未知');
+  } catch (e) {
+    line.textContent = '同步失败';
+  } finally {
+    btn.disabled = false;
+    load().catch(() => {});
+  }
+});
+
 load().catch(() => render([]));
+refreshQuick().catch(() => {});
+chrome.runtime.sendMessage({ type: 'clear-badge' }).catch(() => {});

@@ -1,0 +1,110 @@
+/* 设置页：沿用弹窗的档案卡片风格（纸色 / 墨色 / 朱红） */
+:root {
+  --paper: #e8e4d8;
+  --paper-card: #f2efe6;
+  --ink: #1b1a17;
+  --ink-soft: #6b675c;
+  --rule: #c4bfae;
+  --seal: #b23a2f;
+  --serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 36px 20px 60px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55), transparent 55%),
+                    radial-gradient(circle at 80% 90%, rgba(160,150,125,.18), transparent 60%);
+}
+
+.sheet { max-width: 720px; margin: 0 auto; position: relative; }
+
+.head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+
+.seal {
+  flex: none; width: 48px; height: 48px; display: grid; place-items: center;
+  border: 2px solid var(--seal); color: var(--seal); font-family: var(--serif);
+  font-size: 26px; line-height: 1; transform: rotate(-3deg);
+}
+
+.head h1 { margin: 0; font-family: var(--serif); font-size: 24px; letter-spacing: .05em; font-weight: 600; }
+.head .ver { font-size: 14px; color: var(--ink-soft); margin-left: 6px; }
+.sub { margin: 2px 0 0; color: var(--ink-soft); font-size: 12.5px; letter-spacing: .08em; }
+
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  padding: 20px 24px 18px;
+  margin-bottom: 20px;
+}
+
+.card h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: .05em; }
+.card h2 .num { color: var(--seal); font-size: 13px; margin-right: 8px; }
+
+.desc { margin: 0 0 12px; color: #3b3830; }
+.note { margin: 10px 0 0; font-size: 12px; color: var(--ink-soft); }
+.muted { font-size: 12px; color: var(--ink-soft); }
+
+.status {
+  font-size: 13px;
+  padding: 8px 10px;
+  background: #e9e5d8;
+  border-left: 3px solid var(--rule);
+  margin: 8px 0;
+  white-space: pre-wrap;
+}
+.status:empty { display: none; }
+.status.ok { border-left-color: #3f7a46; }
+.status.err { border-left-color: var(--seal); }
+
+.btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 0; }
+.row { display: flex; gap: 10px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+.hidden { display: none !important; }
+
+button {
+  font-family: var(--sans); font-size: 13px; letter-spacing: .04em;
+  color: var(--paper-card); background: var(--ink); border: none;
+  padding: 8px 16px; cursor: pointer; border-radius: 1px;
+  transition: background .12s ease;
+}
+button:hover { background: var(--seal); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--seal); }
+button.primary:hover { background: #8f2d24; }
+button.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--rule); }
+button.ghost:hover { color: var(--seal); border-color: var(--seal); }
+
+select { font-family: var(--sans); font-size: 13px; padding: 5px 8px; border: 1px solid var(--rule); background: #fbf9f0; }
+
+.switch { display: block; margin: 8px 0; }
+.switch input { margin-right: 6px; }
+
+.folders { border-top: 1px solid var(--rule); margin: 6px 0; }
+.folder {
+  display: flex; align-items: center; gap: 8px; padding: 6px 2px;
+  border-bottom: 1px dotted var(--rule); cursor: pointer;
+}
+.folder .count { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); }
+.folder .fname { font-size: 13.5px; }
+
+code { font-family: var(--mono); font-size: 12px; background: rgba(0,0,0,.05); padding: 1px 4px; }
+
+.foot { display: flex; justify-content: space-between; color: var(--ink-soft); font-size: 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.foot a { color: var(--ink-soft); }

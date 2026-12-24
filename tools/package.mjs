@@ -11,7 +11,7 @@ const name = `bilibili-collect-save-${manifest.version}`
 const stage = path.join(dist, name)
 
 // 只带扩展运行必需的文件，避免把测试和 node_modules 打进包里
-const INCLUDE = ['manifest.json', 'src', 'icons', 'LICENSE', 'README.md']
+const INCLUDE = ['manifest.json', 'src', 'icons', 'LICENSE', 'README.md', 'CHANGELOG.md']
 
 fs.rmSync(dist, { recursive: true, force: true })
 fs.mkdirSync(stage, { recursive: true })

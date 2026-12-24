@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B站收藏存本地 · 设置</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+<main class="sheet">
+  <header class="head">
+    <div class="seal" aria-hidden="true">存</div>
+    <div>
+      <h1>B站收藏存本地 <span class="ver">设置</span></h1>
+      <p class="sub">保存目录 · 收藏夹同步</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">一</span>保存目录</h2>
+    <p class="desc">选一个目录后，插件在目录下新建 <code>bili-fav</code> 子文件夹并直接写入文件，<strong>不经过浏览器下载</strong>：不会弹下载提示，也不会留下下载记录。</p>
+    <div class="status" id="dirStatus">读取中…</div>
+    <div class="btns">
+      <button id="pickDir" class="primary">选择保存目录…</button>
+      <button id="reauth" class="hidden">重新授权</button>
+      <button id="clearDir" class="ghost hidden">清除目录设置</button>
+    </div>
+    <p class="note">浏览器重启后，Chrome 可能把目录授权退回「询问」，届时点「重新授权」即可。没选目录时，仍按旧方式写入浏览器下载目录（会有下载提示与记录）。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">二</span>手机收藏同步</h2>
+    <p class="desc">定时查看你勾选的 B 站收藏夹，把新出现的收藏（包括手机 App 里收藏的）补存到本地。需要当前浏览器登录着 B 站账号。</p>
+
+    <label class="switch"><input type="checkbox" id="syncEnabled" /> 启用定时同步</label>
+
+    <div class="row">
+      <button id="loadFolders">读取我的收藏夹</button>
+      <span id="folderStatus" class="muted"></span>
+    </div>
+    <div id="folders" class="folders"></div>
+
+    <div class="row">
+      <label for="interval">检查间隔</label>
+      <select id="interval">
+        <option value="5">每 5 分钟</option>
+        <option value="10">每 10 分钟</option>
+        <option value="30">每 30 分钟</option>
+        <option value="60">每 60 分钟</option>
+      </select>
+    </div>
+
+    <label class="switch"><input type="checkbox" id="includeExisting" /> 首次启用时，也补存收藏夹里已有的视频（默认只存之后新增的）</label>
+
+    <div class="btns">
+      <button id="saveSync" class="primary">保存设置</button>
+      <button id="syncNow">立即同步</button>
+    </div>
+    <div id="syncMsg" class="status"></div>
+    <p id="lastSync" class="muted"></p>
+  </section>
+
+  <footer class="foot">
+    <span>B站收藏存本地 0.2.0</span>
+    <span><a href="https://github.com/ame-code/bilibili-collect-save" target="_blank" rel="noreferrer">GitHub</a></span>
+  </footer>
+</main>
+<script src="../util.js"></script>
+<script src="../fsstore.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
